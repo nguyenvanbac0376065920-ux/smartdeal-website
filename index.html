@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>比價通｜智慧比價與優惠推薦</title>
+<meta name="claude:search" content="比價通：電商比價與優惠推薦網站。搜尋商品、比較蝦皮、PChome、momo 的實際入手價（含運費與優惠券），查看歷史價格與購買建議，並用購物車最佳化找出最省的跨店組合。附技術展示區（雜湊、索引、Benchmark、軟體代理）。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8f1;--card:#fff;--tx:#1f2430;--mu:#6b7280;--ac:#ff6b2c;--ac2:#fff0e6;--nv:#1f2a44;--bd:#f0e2d5;--ok:#0a8f5b;--bad:#d92d20}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161d;--card:#1d2029;--tx:#eef0f4;--mu:#9aa1b0;--ac:#ff8a55;--ac2:#33251c;--nv:#0d0f15;--bd:#2c3040;--ok:#3ddc97;--bad:#ff7a70}}
+:root[data-theme="dark"]{--bg:#14161d;--card:#1d2029;--tx:#eef0f4;--mu:#9aa1b0;--ac:#ff8a55;--ac2:#33251c;--nv:#0d0f15;--bd:#2c3040;--ok:#3ddc97;--bad:#ff7a70}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nv);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:21}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--ac)}
+.top nav{display:flex;gap:14px;font-size:14px;overflow-x:auto;white-space:nowrap}
+.top nav a{opacity:.85}.top nav a:hover{opacity:1;color:var(--ac)}
+.cartbtn{margin-left:auto;background:var(--ac);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--nv),#3b2a5c);color:#fff;padding:44px 16px 54px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,5vw,38px)}.hero p{margin:0 0 20px;opacity:.85}
+.sb{max-width:620px;margin:0 auto;display:flex;background:#fff;border-radius:999px;padding:5px;box-shadow:0 8px 24px #0004}
+.sb input{flex:1;border:0;outline:0;padding:10px 16px;font:inherit;background:transparent;color:#1f2430;min-width:0}
+.sb button{border:0;background:var(--ac);color:#fff;border-radius:999px;padding:0 22px;font:inherit;cursor:pointer}
+.chips{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips span{background:#ffffff22;border-radius:999px;padding:3px 12px;font-size:13px;cursor:pointer}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:13px;opacity:.9;flex-wrap:wrap}.stats b{display:block;font-size:20px;color:var(--ac)}
+main{max-width:1040px;margin:0 auto;padding:8px 16px 40px}
+h2{font-size:20px;margin:30px 0 12px;display:flex;align-items:center;gap:8px}h2 small{font-weight:400;color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer;position:relative;transition:.15s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0001}
+.ph{height:96px;border-radius:10px;background:var(--ac2);display:grid;place-items:center;font-size:48px;margin-bottom:10px}
+.pc h3{margin:0;font-size:14px;line-height:1.4;min-height:40px}
+.pr{font-size:22px;font-weight:800;color:var(--ac)}.pr small{font-size:12px;color:var(--mu);font-weight:400;text-decoration:line-through;margin-left:6px}
+.bd{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--ok);color:#fff}
+.bd.w{background:var(--bad)}.bd.n{background:var(--mu)}
+.mu{color:var(--mu);font-size:13px}
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cp{display:flex;background:var(--card);border:1px dashed var(--ac);border-radius:12px;overflow:hidden}
+.cp .l{background:var(--ac);color:#fff;padding:12px;display:grid;place-items:center;font-weight:800;min-width:84px;text-align:center;font-size:18px}
+.cp .r{padding:10px 12px;font-size:13px}
+.btn{border:0;background:var(--ac);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}.btn.g{background:var(--ac2);color:var(--ac)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--bd);padding:8px;text-align:left;white-space:nowrap}th{color:var(--mu)}
+tr.best td{background:var(--ac2);font-weight:700}
+.sc{overflow-x:auto}
+.ov{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.ov.on{display:flex}.md{background:var(--card);border-radius:16px;max-width:680px;width:100%;padding:20px;position:relative}
+.x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px;color:var(--mu);cursor:pointer}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px;background:var(--ac2);color:var(--ac)}.tag.ok{background:#d1fadf;color:#067647}.tag.bad{background:#fee4e2;color:#b42318}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow-x:auto;font-size:12px}
+.bar{height:9px;background:var(--ac);border-radius:5px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cat{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 14px;font:inherit;cursor:pointer}.cat.on{background:var(--ac);color:#fff;border-color:var(--ac)}.ph svg{width:100%;height:100%}
+footer{background:var(--nv);color:#fff;opacity:.95;text-align:center;font-size:12px;padding:22px 12px}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="#">比價<b>通</b></a>
+<nav><a href="#deals">今日優惠</a><a href="#all">全部商品</a><a href="#coupons">優惠券</a><a href="#tech">技術展示</a></nav>
+<button class="cartbtn" onclick="openCart()">🛒 購物車 <span id="cn">0</span></button></div>
+
+<div class="hero"><h1>買之前，先比一下</h1><p>跨平台比較標價、運費與優惠券，算出真正的「實際入手價」</p>
+<div class="sb"><input id="q" placeholder="搜尋商品，例如 logitech、keychron、sony" onkeydown="if(event.key=='Enter')search()"><button onclick="search()">搜尋</button></div>
+<div class="chips"><span onclick="qs('logitech')">logitech</span><span onclick="qs('keyboard')">keyboard</span><span onclick="qs('ssd')">ssd</span><span onclick="qs('sony')">sony</span><span onclick="qs('手機')">手機</span><span onclick="qs('咖啡')">咖啡</span><span onclick="qs('運動')">運動</span><span onclick="qs('保養')">保養</span></div>
+<div class="stats"><div><b>3</b>比較通路</div><div><b>20</b>追蹤商品</div><div><b>90 天</b>價格走勢</div></div></div>
+
+<main>
+<h2 id="deals">🔥 今日優惠 <small>目前價格相對近 90 天均價</small></h2><div class="grid" id="gd"></div>
+<h2 id="all">全部商品 <small id="rs"></small></h2><div class="cats" id="cats"></div><div class="grid" id="ga"></div>
+<h2 id="coupons">🎟️ 各通路優惠券</h2><div class="cps" id="cps"></div>
+<h2 id="tech">🧪 技術展示 <small>供課程評審檢視</small></h2>
+<div class="box"><p class="mu" style="margin-top:0">將課堂理論對應到實際功能：Hash Table＋Chaining、反轉索引、Binary Search、Merge Sort、Branch and Bound、規則式代理。</p>
+<div class="row"><button class="btn" onclick="runClean()">① 資料清洗與雜湊／索引</button><button class="btn" id="bb" onclick="runBench()">② Benchmark</button><button class="btn" onclick="runAgent()">③ 軟體代理</button></div><div id="to" style="margin-top:12px"></div></div>
+</main>
+<footer>專題作者：阮文北 ｜ 資料為模擬資料集，非真實平台價格 ｜ 幣別 TWD</footer>
+
+<div class="ov" id="ov" onclick="if(event.target==this)cl()"><div class="md"><button class="x" onclick="cl()">×</button><div id="mb"></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let seed=20261218;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const P={101:'Logitech MX Master 3S 無線滑鼠',102:'Logitech MX Master 3S 石墨黑',103:'Keychron K2 無線機械鍵盤',104:'Anker 737 140W 充電器',105:'Sony WH-1000XM5 降噪耳機',106:'Samsung T7 1TB 外接 SSD'};
+const KW={101:'logitech mx master 3s wireless mouse',102:'logitech mx master 3s graphite mouse',103:'keychron k2 keyboard',104:'anker 737 charger',105:'sony wh-1000xm5 headphones',106:'samsung t7 1tb ssd'};
+const IC={101:'🖱️',102:'🖱️',103:'⌨️',104:'🔌',105:'🎧',106:'💾'};
+const BASE={101:3290,102:3390,103:2490,104:1990,105:9990,106:3190};
+const CAT={},ART={101:['mouse','#64748b'],102:['mouse','#334155'],103:['kb','#0ea5e9'],104:['charger','#1f2937'],105:['headphone','#475569'],106:['ssd','#2563eb']};
+[[107,'iPhone 16 128GB 智慧型手機','iphone apple phone 手機 蘋果',27900,'手機平板','phone','#6366f1','📱'],[108,'Samsung Galaxy S25 智慧型手機','samsung galaxy phone 手機 三星',25900,'手機平板','phone','#0ea5e9','📱'],[109,'iPad 10 64GB 平板電腦','ipad apple tablet 平板 蘋果',12900,'手機平板','tablet','#f59e0b','📲'],[110,'Apple Watch SE 智慧手錶','apple watch 手錶 智慧手錶',8990,'手機平板','watch','#ef4444','⌚'],[111,'Nintendo Switch OLED 遊戲主機','nintendo switch game 遊戲 主機 任天堂',9480,'3C 電腦周邊','console','#e60012','🎮'],[112,'Dyson V12 無線吸塵器','dyson vacuum 吸塵器 家電',21900,'家電廚房','vacuum','#a855f7','🧹'],[113,'Philips 氣炸鍋 4.1L','philips airfryer fryer 氣炸鍋 家電 廚房',5490,'家電廚房','fryer','#14b8a6','🍟'],[114,'Nespresso 膠囊咖啡機','nespresso coffee machine 咖啡 咖啡機 家電',4990,'家電廚房','coffee','#b45309','☕'],[115,'Nike Air Max 運動鞋','nike shoes sneakers 運動 鞋 球鞋',4200,'運動戶外','shoe','#f97316','👟'],[116,'Adidas 運動後背包','adidas backpack bag 運動 背包 後背包',1290,'運動戶外','bag','#22c55e','🎒'],[117,'SK-II 青春露 230ml','sk-ii skii essence 保養 美妝 精華',5200,'美妝保養','bottle','#ec4899','🧴'],[118,'La Roche-Posay 防曬乳 50ml','larocheposay sunscreen 防曬 美妝 保養',880,'美妝保養','bottle','#06b6d4','🧴'],[119,'麥香紅茶 24入 箱裝','tea 麥香 紅茶 飲料 食品 飲品',330,'食品飲料','box','#dc2626','🥤'],[120,'Lindt 瑞士蓮巧克力禮盒','lindt chocolate 巧克力 食品 禮盒 零食',690,'食品飲料','box','#92400e','🍫']].forEach(([id,n,kw,b,c,t,col,e])=>{P[id]=n;KW[id]=kw;BASE[id]=b;CAT[id]=c;ART[id]=[t,col];IC[id]=e});
+[101,102,103,104,105,106].forEach(i=>CAT[i]='3C 電腦周邊');
+const SH={mouse:c=>`<rect x="34" y="12" width="32" height="56" rx="16" fill="${c}"/><line x1="50" y1="12" x2="50" y2="34" stroke="#fff" stroke-width="2"/><rect x="47" y="22" width="6" height="10" rx="3" fill="#fff"/>`,
+kb:c=>`<rect x="10" y="22" width="80" height="36" rx="5" fill="${c}"/>`+[0,1,2].map(r=>[...Array(10)].map((_,k)=>`<rect x="${14+k*7.4}" y="${27+r*9}" width="6" height="6" rx="1" fill="#fff" opacity=".85"/>`).join('')).join(''),
+charger:c=>`<rect x="32" y="12" width="36" height="44" rx="8" fill="${c}"/><rect x="42" y="56" width="5" height="10" fill="#9ca3af"/><rect x="53" y="56" width="5" height="10" fill="#9ca3af"/><rect x="40" y="24" width="20" height="4" rx="2" fill="#fff" opacity=".6"/>`,
+headphone:c=>`<path d="M24 50V40a26 26 0 0 1 52 0v10" fill="none" stroke="${c}" stroke-width="6"/><rect x="18" y="44" width="14" height="22" rx="6" fill="${c}"/><rect x="68" y="44" width="14" height="22" rx="6" fill="${c}"/>`,
+ssd:c=>`<rect x="26" y="16" width="48" height="48" rx="8" fill="${c}"/><rect x="34" y="26" width="32" height="6" rx="3" fill="#fff" opacity=".8"/><circle cx="62" cy="54" r="3" fill="#fff"/>`,
+phone:c=>`<rect x="34" y="8" width="32" height="64" rx="7" fill="${c}"/><rect x="38" y="14" width="24" height="50" rx="3" fill="#fff" opacity=".9"/><circle cx="50" cy="68" r="1.6" fill="#fff"/>`,
+tablet:c=>`<rect x="22" y="12" width="56" height="56" rx="6" fill="${c}"/><rect x="27" y="17" width="46" height="46" rx="2" fill="#fff" opacity=".9"/>`,
+watch:c=>`<rect x="40" y="4" width="20" height="14" fill="${c}" opacity=".6"/><rect x="40" y="62" width="20" height="14" fill="${c}" opacity=".6"/><rect x="32" y="18" width="36" height="44" rx="11" fill="${c}"/><rect x="37" y="23" width="26" height="34" rx="7" fill="#fff" opacity=".9"/>`,
+console:c=>`<rect x="10" y="26" width="14" height="28" rx="6" fill="${c}"/><rect x="76" y="26" width="14" height="28" rx="6" fill="#00b0ea"/><rect x="24" y="22" width="52" height="36" rx="3" fill="#222"/><rect x="27" y="25" width="46" height="30" fill="#fff" opacity=".85"/>`,
+vacuum:c=>`<rect x="44" y="6" width="8" height="46" rx="4" fill="${c}"/><rect x="36" y="48" width="24" height="10" rx="4" fill="#667085"/><rect x="26" y="58" width="48" height="10" rx="5" fill="${c}"/>`,
+fryer:c=>`<rect x="24" y="20" width="52" height="46" rx="14" fill="${c}"/><rect x="34" y="29" width="32" height="12" rx="6" fill="#fff" opacity=".85"/><rect x="72" y="40" width="14" height="5" rx="2" fill="#555"/>`,
+coffee:c=>`<rect x="30" y="10" width="40" height="56" rx="8" fill="${c}"/><rect x="38" y="18" width="24" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="40" y="48" width="20" height="14" rx="3" fill="#fff"/>`,
+shoe:c=>`<path d="M14 54V36Q30 34 38 28L46 36Q62 38 80 48Q88 52 88 58H14Z" fill="${c}"/><rect x="12" y="58" width="78" height="6" rx="3" fill="#e5e7eb"/>`,
+bag:c=>`<path d="M38 22a12 12 0 0 1 24 0" fill="none" stroke="${c}" stroke-width="5"/><rect x="26" y="22" width="48" height="48" rx="12" fill="${c}"/><rect x="36" y="44" width="28" height="14" rx="4" fill="#fff" opacity=".75"/>`,
+bottle:c=>`<rect x="44" y="5" width="12" height="10" fill="#444"/><rect x="40" y="15" width="20" height="8" rx="2" fill="${c}"/><rect x="34" y="23" width="32" height="48" rx="8" fill="${c}"/><rect x="40" y="38" width="20" height="18" rx="2" fill="#fff" opacity=".85"/>`,
+box:c=>`<rect x="20" y="24" width="60" height="44" rx="4" fill="${c}"/><rect x="20" y="24" width="60" height="10" fill="#000" opacity=".15"/><rect x="30" y="42" width="40" height="14" rx="2" fill="#fff" opacity=".85"/>`};
+const art=id=>{const[t,c]=ART[id];return`<svg viewBox="0 0 100 80" role="img" aria-label="${P[id]}"><ellipse cx="50" cy="74" rx="30" ry="3" fill="#000" opacity=\".12\"/>${SH[t](c)}</svg>`};
+const CATS=['全部',...new Set(Object.values(CAT))];
+$('#cats').innerHTML=CATS.map(c=>`<button class="cat${c=='全部'?' on':''}" onclick="pickCat('${c}',this)">${c}</button>`).join('');
+function pickCat(c,b){document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x==b));render(ALL.filter(id=>c=='全部'||CAT[id]==c));$('#rs').textContent=''}
+const ST=[{id:'A',n:'蝦皮商城',fee:60,th:500,c:{t:'pct',v:.10,min:1000,max:100}},{id:'B',n:'PChome 24h',fee:80,th:1000,c:{t:'fix',v:150,min:3000,max:150}},{id:'C',n:'momo 購物',fee:70,th:800,c:{t:'pct',v:.08,min:2000,max:200}}];
+const FAC={A:.97,B:1.02,C:1.0},COL={A:'#ff6b2c',B:'#2563eb',C:'#7c3aed'};
+const H={};for(const id in P)for(const s of ST){let a=[],p=BASE[id]*FAC[s.id];for(let d=1;d<=90;d++){p=Math.round(p*(1+(rnd()-.5)*.03)/10)*10;p=Math.min(Math.max(p,BASE[id]*.8),BASE[id]*1.2);a.push({d,p})}H[id+s.id]=a}
+const cur=(id,s)=>H[id+s].at(-1).p;
+function fp(sub,s){const ship=sub>=s.th?0:s.fee;let disc=0;const c=s.c;if(sub>=c.min)disc=c.t=='pct'?Math.min(sub*c.v,c.max):Math.min(c.v,c.max);disc=Math.round(disc);return{sub,ship,disc,fin:Math.max(0,sub+ship-disc)}}
+function msort(a,f){if(a.length<2)return a;const m=a.length>>1,l=msort(a.slice(0,m),f),r=msort(a.slice(m),f),o=[];let i=0,j=0;while(i<l.length&&j<r.length)o.push(f(l[i])<=f(r[j])?l[i++]:r[j++]);return o.concat(l.slice(i),r.slice(j))}
+const stats=a=>{const p=a.map(x=>x.p);return{min:Math.min(...p),max:Math.max(...p),avg:Math.round(p.reduce((x,y)=>x+y,0)/p.length)}};
+function rec(c,t,prev){if(Math.abs(c-prev)/prev>.12)return['PRICE ALERT','bad','短期價格異常波動'];if(c<=t.min)return['BUY 建議入手','ok','目前價格低於或等於近 90 天最低價'];if(c<=t.min*1.03)return['GOOD DEAL 值得考慮','ok','接近近 90 天最低價'];if(c>t.avg*1.15)return['WAIT 建議觀望','bad','明顯高於近 90 天平均價'];return['NORMAL 價格正常','','價格落在正常區間，可視需求購買']}
+function info(id){const rows=msort(ST.map(s=>({s,...fp(cur(id,s.id),s)})),x=>x.fin),b=rows[0],a=H[id+b.s.id],t=stats(a),pct=Math.round((t.avg-b.sub)/t.avg*100),r=rec(b.sub,t,a.at(-2).p);return{rows,b,t,pct,r,a}}
+function card(id){const i=info(id),bd=i.r[1]=='ok'?`<span class="bd">${i.pct>0?'低於均價 '+i.pct+'%':'歷史低價'}</span>`:i.r[1]=='bad'?`<span class="bd w">${i.r[0].split(' ')[0]}</span>`:`<span class="bd n">價格正常</span>`;
+return`<div class="pc" onclick="detail(${id})">${bd}<div class="ph" style="background:linear-gradient(135deg,#fff,${ART[id][1]}44)">${art(id)}</div><h3>${P[id]}</h3><div class="pr">$${i.b.fin.toLocaleString()}<small>$${i.t.avg.toLocaleString()}</small></div><div class="mu">最低實付 ｜ ${i.b.s.n}</div></div>`}
+function render(ids){$('#ga').innerHTML=ids.length?ids.map(card).join(''):'<p class="mu">找不到符合的商品</p>'}
+const ALL=Object.keys(P).map(Number);
+$('#gd').innerHTML=msort(ALL,id=>-info(id).pct).slice(0,8).map(card).join('');render(ALL);
+$('#cps').innerHTML=ST.map(s=>{const c=s.c;return`<div class="cp"><div class="l">${c.t=='pct'?c.v*100+'%<br>OFF':'$'+c.v}</div><div class="r"><b>${s.n}</b><br>滿 $${c.min.toLocaleString()} 可用，最高折 $${c.max}<br><span class="mu">免運門檻 $${s.th.toLocaleString()}｜運費 $${s.fee}</span></div></div>`}).join('');
+// inverted index
+const INV={};for(const id in KW)for(const w of new Set(KW[id].split(' ')))(INV[w]??=[]).push(+id);
+function search(){const ws=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean);let ids=ALL;if(ws.length){ids=null;for(const w of ws){const l=INV[w]||[];ids=ids?ids.filter(x=>l.includes(x)):l}}
+$('#rs').textContent=ws.length?`反轉索引命中 ${ids.length} 項`:'';render(ids);$('#all').scrollIntoView()}
+const qs=w=>{$('#q').value=w;search()};
+function chart(id){const w=600,h=150,ser=ST.map(s=>H[id+s.id]),all=ser.flat().map(x=>x.p),mn=Math.min(...all),mx=Math.max(...all);
+return`<svg viewBox="0 0 ${w} ${h}" style="width:100%">${ser.map((a,k)=>`<polyline fill="none" stroke="${COL[ST[k].id]}" stroke-width="2" points="${a.map((e,i)=>(i/89*w).toFixed(1)+','+(h-8-(e.p-mn)/(mx-mn||1)*(h-16)).toFixed(1)).join(' ')}"/>`).join('')}</svg><div class="mu">${ST.map(s=>`<span style="color:${COL[s.id]}">●</span> ${s.n}`).join('　')}　近 90 天</div>`}
+function detail(id){const i=info(id);$('#mb').innerHTML=`<div style="display:flex;gap:14px;align-items:center;margin-right:28px"><div style="width:120px;height:96px;flex:none;border-radius:12px;background:linear-gradient(135deg,#fff,${ART[id][1]}44)">${art(id)}</div><h3 style="margin:0 0 4px">${P[id]}</h3></div><p style="margin:0 0 12px">購買建議：<span class="tag ${i.r[1]}">${i.r[0]}</span> <span class="mu">${i.r[2]}</span></p>
+<div class="sc"><table><tr><th>排名</th><th>商家</th><th>標價</th><th>運費</th><th>優惠</th><th>實際入手價</th></tr>${i.rows.map((r,k)=>`<tr class="${k?'':'best'}"><td>${k+1}</td><td>${r.s.n}</td><td>${r.sub}</td><td>${r.ship}</td><td>-${r.disc}</td><td>${r.fin}</td></tr>`).join('')}</table></div>
+<p style="background:var(--ac2);border-radius:10px;padding:8px 12px;margin:10px 0 4px;font-size:14px"><b>實際入手價</b> = 標價 + 運費 − 優惠（已包含免運與優惠券判斷），並以 <b>Merge Sort</b> 由低到高排序。</p><p class="mu">近 90 天（${i.b.s.n}）：最低 ${i.t.min}／平均 ${i.t.avg}／最高 ${i.t.max}</p>${chart(id)}
+<div class="row" style="margin-top:10px"><button class="btn" onclick="add(${id})">加入購物車</button><span class="mu">用 Binary Search 查第</span><input id="dd" type="number" min="1" max="90" value="45" style="width:64px;padding:5px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)"><span class="mu">天</span><button class="btn g" onclick="bs(${id},'${i.b.s.id}')">查詢</button><b id="bso"></b></div>`;$('#ov').classList.add('on')}
+function bs(id,s){const a=H[id+s],d=+$('#dd').value;let lo=0,hi=89,n=0,r=null;while(lo<=hi){n++;const m=(lo+hi)>>1;if(a[m].d==d){r=a[m].p;break}a[m].d<d?lo=m+1:hi=m-1}$('#bso').textContent=r==null?'找不到':`$${r}（比較 ${n} 次）`}
+const cl=()=>$('#ov').classList.remove('on');
+let CART=[];const add=id=>{if(!CART.includes(id)&&CART.length<8)CART.push(id);$('#cn').textContent=CART.length;openCart()};
+function openCart(){$('#mb').innerHTML=`<h3 style="margin:0 28px 8px 0">🛒 購物車</h3>${CART.length?CART.map(id=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--bd);padding:6px 0"><span>${IC[id]} ${P[id]}</span><button class="btn g" onclick="rm(${id})">移除</button></div>`).join('')+'<div class="row" style="margin-top:12px"><button class="btn" onclick="optim()">計算最省買法</button></div><div id="co"></div>':'<p class="mu">購物車是空的，先到商品頁加入商品吧。</p>'}`;$('#ov').classList.add('on')}
+const rm=id=>{CART=CART.filter(x=>x!=id);$('#cn').textContent=CART.length;openCart()};
+function groups(asg,items){const g={};asg.forEach((s,i)=>(g[s]??=[]).push(items[i]));return g}
+function cost(asg,items){const g=groups(asg,items);let t=0;for(const s in g)t+=fp(g[s].reduce((a,i)=>a+cur(i,s),0),ST.find(x=>x.id==s)).fin;return t}
+function optim(){const items=CART,n=items.length,ids=ST.map(s=>s.id),minP=items.map(i=>Math.min(...ids.map(s=>cur(i,s)))),maxD=ST.reduce((a,s)=>a+(s.c.t=='pct'?s.c.max:s.c.v),0);let bA=items.map(i=>ids.reduce((m,s)=>cur(i,s)<cur(i,m)?s:m)),best=cost(bA,items),nodes=0,pr=0;
+(function dfs(i,asg,sum){nodes++;if(i==n){const c=cost(asg,items);if(c<best){best=c;bA=[...asg]}return}if(sum+minP.slice(i).reduce((a,b)=>a+b,0)-maxD>=best){pr++;return}for(const s of ids){asg.push(s);dfs(i+1,asg,sum+cur(items[i],s));asg.pop()}})(0,[],0);
+const sep=items.reduce((a,i)=>a+info(i).b.fin,0),g=groups(bA,items);
+$('#co').innerHTML=`<div class="sc" style="margin-top:10px"><table><tr><th>商家</th><th>商品</th><th>小計</th><th>運費</th><th>優惠</th><th>應付</th></tr>${Object.keys(g).map(s=>{const S=ST.find(x=>x.id==s),f=fp(g[s].reduce((a,i)=>a+cur(i,s),0),S);return`<tr><td>${S.n}</td><td>${g[s].map(i=>IC[i]+' '+P[i]).join('<br>')}</td><td>${f.sub}</td><td>${f.ship}</td><td>-${f.disc}</td><td><b>${f.fin}</b></td></tr>`}).join('')}</table></div>
+<p><b>最省總花費 $${best.toLocaleString()}</b>${sep>best?`，比各項分開買最低價（$${sep.toLocaleString()}）省 <span class="tag ok">$${(sep-best).toLocaleString()}</span>`:''}</p><p class="mu">Branch and Bound 探索 ${nodes} 個節點、剪枝 ${pr} 次（暴力搜尋需 ${(Math.pow(3,n+1)-1)/2} 個）。</p>`}
+// tech
+const clean=n=>n.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5\s\-]/g,' ').replace(/\s+/g,' ').trim();
+const RULES=[[/mx master 3s.*(graphite|石墨)/,102],[/mx master 3s/,101],[/keychron k2/,103],[/anker.*737/,104],[/sony.*xm5/,105],[/samsung.*t7/,106]];
+const RAW=[['A','Logitech MX Master 3S'],['B','Logitech MX Master 3S Wireless Mouse'],['C','LOGITECH  MX Master 3S (無線滑鼠)'],['A','Logitech MX Master 3S Graphite'],['C','Logitech MX Master 3S 石墨黑'],['A','Keychron K2 Keyboard'],['B','KEYCHRON K2 Keyboard!!'],['B','Anker 737 Charger'],['A','Sony WH-1000XM5 Headphones'],['C','Sony WH-1000XM5 Headphones'],['B','Samsung T7 1TB SSD']];
+const hash=(k,m)=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%m;return h};
+function runClean(){const T=Array.from({length:8},()=>[]);let dup=0,col=0;
+const rows=RAW.map(([s,r])=>{const n=clean(r),id=(RULES.find(x=>x[0].test(n))||[])[1],b=hash(n,8);let st='新增';if(T[b].some(e=>e.k==n)){st='重複';dup++}else{if(T[b].length)col++;T[b].push({k:n,id})}return`<tr><td>${s}</td><td>${r}</td><td>${n}</td><td><b>${id}</b></td><td>${b}</td><td>${st}</td></tr>`}).join('');
+$('#to').innerHTML=`<div class="sc"><table><tr><th>通路</th><th>原始名稱</th><th>標準化</th><th>product_id</th><th>雜湊位置</th><th>結果</th></tr>${rows}</table></div><p>重複 ${dup} 筆、雜湊碰撞 ${col} 次（Chaining）。102 石墨黑是不同變體，不與 101 合併。</p><pre>${JSON.stringify(INV).replace(/\],/g,'],\n')}</pre>`}
+function runBench(){$('#bb').disabled=true;$('#to').textContent='測試中…';const out=[],sz=[1000,5000,10000,20000,50000,100000];let k=0;
+(function step(){if(k==sz.length){const mx=Math.max(...out.map(o=>o.r[0]));$('#to').innerHTML=`<div class="sc"><table><tr><th>筆數</th><th>Linear O(n)</th><th>Binary O(log n)</th><th>Hash O(1)</th><th></th></tr>${out.map(o=>`<tr><td>${o.n.toLocaleString()}</td><td>${o.r[0].toFixed(2)} µs</td><td>${o.r[1].toFixed(3)} µs</td><td>${o.r[2].toFixed(3)} µs</td><td style="min-width:120px"><div class="bar" style="width:${o.r[0]/mx*100}%"></div></td></tr>`).join('')}</table></div><p class="mu">相同資料與查詢，每種方法重複執行至總時間達 30 ms 後取平均。Big-O 為理論趨勢，Benchmark 為實測時間。</p>`;$('#bb').disabled=false;return}
+const n=sz[k++],a=Array.from({length:n},()=>Math.floor(rnd()*1e7)).sort((x,y)=>x-y),q=Array.from({length:300},()=>a[Math.floor(rnd()*n)]),m=new Map(a.map((v,i)=>[v,i])),r=[0,0,0];
+let SK=0;const tm=f=>{let R=1,t;do{R*=2;const s=performance.now();for(let i=0;i<R;i++)f(q[i%300]);t=performance.now()-s}while(t<30&&R<(1<<24));return t/R*1000};r[0]=tm(v=>{let i=0;while(a[i]!==v)i++;SK+=i});
+r[1]=tm(v=>{let lo=0,hi=n-1;while(lo<=hi){const mid=(lo+hi)>>1;if(a[mid]==v){SK+=mid;break}a[mid]<v?lo=mid+1:hi=mid-1}});
+r[2]=tm(v=>{SK+=m.get(v)});out.push({n,r});setTimeout(step,0)})()}
+function runAgent(){const rows=[103,104,105,106].map(id=>{const i=info(id),prev=i.b.sub,np=Math.round(prev*(1+(rnd()-.55)*.3)/10)*10,r=rec(np,i.t,prev);return`<tr><td>${P[id]}</td><td>${i.b.s.n}</td><td>${prev} → <b>${np}</b></td><td><span class="tag ${r[1]}">${r[0]}</span></td><td>${r[2]}</td></tr>`}).join('');
+$('#to').innerHTML=`<p><b>感知</b>收到最新價格 → <b>推論</b>套用規則庫 → <b>行動</b>產生建議 → <b>回饋</b>更新追蹤紀錄</p><div class="sc"><table><tr><th>商品</th><th>商家</th><th>價格變化</th><th>建議</th><th>理由</th></tr>${rows}</table></div>`}
+</script>
+</body>
+</html>
